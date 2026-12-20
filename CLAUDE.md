@@ -458,5 +458,5 @@ Always validate after editing: `plutil -lint "Space Bandits/Space Bandits.xcodep
 
 ## CI/CD
 - **build.yml** — Every push: Docker CoCo 3 build + macOS Xcode build/test
-- **make-release.yml** — Manual: Creates GitHub release with 6809 DSK, 6309 DSK, and macOS binary
+- **make-release.yml** — Manual: Creates GitHub release with 6809 DSK, 6309 DSK, and macOS binary, plus `BNDT6809-listings.tgz` and `BNDT6309-listings.tgz` (`build/list/` from the build that made each disk). A crash report from the field is a PC in an SWI dump, and only the listing from that exact build can name the line.
 - **bump-version.yml** — Version management
