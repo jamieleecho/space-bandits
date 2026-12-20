@@ -63,7 +63,9 @@ start       lds         #$4000                  * move stack to top of DynoSprit
             jsr         System_SetPaletteConst
             jsr         System_EnableGraphics   * go into graphics mode
             jsr         MemMgr_MoveCode
+            jsr         System_EnterDiskMode    * point the Multi-Pak back at the disk controller's slot
             jsr         Disk_DirInit            * read FAT and directory entries of disk in current drive
+            jsr         System_LeaveDiskMode
             jmp         Menu_RunMain            * load and display the main menu
 
 ***********************************************************
