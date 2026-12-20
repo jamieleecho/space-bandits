@@ -11,11 +11,19 @@ jobs:
       - name: Build *.dsk images
         run: ./forge all
 
+      # The listings map every address back to a source line, which is what
+      # turns the PC in an SWI register dump from the field into a cause.
+      # They are only valid for the exact build that made this disk.
+      - name: Bundle the 6809 listings
+        run: tar czf build/BNDT6809-listings.tgz -C build list
+
       - name: 'Upload 6809 *.dsk Images'
         uses: actions/upload-artifact@v4
         with:
           name: 6809-dsk-image
-          path: build/*.DSK
+          path: |
+            build/*.DSK
+            build/*-listings.tgz
           retention-days: 1
 
   build-6309-dsk-image:
@@ -25,11 +33,19 @@ jobs:
       - name: Build *.dsk images
         run: ./forge CPU=6309 all
 
+      # The listings map every address back to a source line, which is what
+      # turns the PC in an SWI register dump from the field into a cause.
+      # They are only valid for the exact build that made this disk.
+      - name: Bundle the 6309 listings
+        run: tar czf build/BNDT6309-listings.tgz -C build list
+
       - name: 'Upload 6309 *.dsk Images'
         uses: actions/upload-artifact@v4
         with:
           name: 6309-dsk-image
-          path: build/*.DSK
+          path: |
+            build/*.DSK
+            build/*-listings.tgz
           retention-days: 1
  
   build-macos:
@@ -66,7 +82,7 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          artifacts: "./6809-dsk-image/*.DSK,./6309-dsk-image/*.DSK,./tar-ball-apps/*.tgz"
+          artifacts: "./6809-dsk-image/*.DSK,./6309-dsk-image/*.DSK,./6809-dsk-image/*-listings.tgz,./6309-dsk-image/*-listings.tgz,./tar-ball-apps/*.tgz"
           allowUpdates: true
           draft: true
           name: "${{ format('{0} {1}', env.REPO_NAME, env.RELEASE_TAG) }}"
